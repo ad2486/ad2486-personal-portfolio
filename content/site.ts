@@ -260,6 +260,20 @@ export const site = {
         stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
         repo: "https://github.com/ad2486/ad2486-personal-portfolio",
       },
+      {
+        slug: "ad-proxmox-homelab",
+        title: "Homelab",
+        summary:
+          "Laboratório de estudos de infraestrutura e sistemas distribuídos, rodando num PC de mesa antigo (i5-3450, 16GB de RAM, SSD de 240GB) com Proxmox VE.",
+        details: [
+          "Template de VM com Rocky Linux 9 (imagem cloud, cloud-init), clonado em três nós (no1, no2 e no3) com 2 vCPU e 4GB de RAM cada. Rocky 9 e não 10, porque o Rocky 10 exige CPU com AVX2 e o i5-3450 não tem.",
+          "No no1, Postgres 19 e Portainer rodam em Podman rootless, gerenciados por Quadlet.",
+          "Runbook passo a passo em docs/, com página de troubleshooting. Scripts de shell para criar o template e clonar os nós, e playbooks Ansible para a configuração base e os containers.",
+          "Os playbooks foram escritos a partir dos passos feitos à mão, mas ainda não foram executados contra os nós.",
+        ],
+        stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
+        repo: "https://github.com/ad2486/ad-proxmox-homelab",
+      },
     ] satisfies Project[],
     others: {
       title: "Outros no GitHub",
