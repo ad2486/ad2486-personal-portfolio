@@ -248,17 +248,6 @@ export const site = {
         featured: true,
       },
       {
-        slug: "ad2486-personal-portfolio",
-        title: "Portfólio pessoal",
-        summary: "Este site: Next.js com export estático em três idiomas, servido por nginx numa VM da Oracle Cloud.",
-        details: [
-          "Deploy via GitHub Actions. A lista de projetos é atualizada toda semana pelo Claude.",
-          "O frontend foi delegado ao Claude Code. A maior parte da infraestrutura (VM, nginx, rate limit, deploy, Cloudflare) foi feita na mão; a IA entrou só em ajustes pontuais nos arquivos de config.",
-        ],
-        stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
-        repo: "https://github.com/ad2486/ad2486-personal-portfolio",
-      },
-      {
         slug: "java-webserver",
         title: "Servidor HTTP em Java",
         summary:
@@ -273,6 +262,17 @@ export const site = {
         ],
         stack: ["Java", "JUnit"],
         repo: "https://github.com/ad2486/java-webserver",
+      },
+      {
+        slug: "ad2486-personal-portfolio",
+        title: "Portfólio pessoal",
+        summary: "Este site: Next.js com export estático em três idiomas, servido por nginx numa VM da Oracle Cloud.",
+        details: [
+          "Deploy via GitHub Actions. A lista de projetos é atualizada toda semana pelo Claude.",
+          "O frontend foi delegado ao Claude Code. A maior parte da infraestrutura (VM, nginx, rate limit, deploy, Cloudflare) foi feita na mão; a IA entrou só em ajustes pontuais nos arquivos de config.",
+        ],
+        stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
+        repo: "https://github.com/ad2486/ad2486-personal-portfolio",
       },
     ] satisfies Project[],
     others: {
