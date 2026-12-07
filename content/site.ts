@@ -8,7 +8,8 @@ export type IconKey =
   | "oracle" | "java" | "react" | "elixir" | "github" | "youtube"
   | "linkedin" | "discordjs" | "vitest" | "openapi" | "email"
   | "fastapi" | "mysql" | "aws" | "nginx" | "sqlalchemy" | "rocky" | "books" | "c" | "kotlin" | "go"
-  | "vite" | "reactrouter" | "tanstackquery" | "reacthookform" | "tailwind" | "shadcn";
+  | "vite" | "reactrouter" | "tanstackquery" | "reacthookform" | "tailwind" | "shadcn"
+  | "proxmox" | "podman" | "ansible" | "cloudflare";
 
 /** E-mail stays split so the address never appears whole in the static HTML; EmailLink joins it in the browser. */
 export type Link = { label: string; icon: IconKey } & (
@@ -144,11 +145,15 @@ export const site = {
           { label: "Debian", icon: "debian" },
           { label: "Ubuntu Server", icon: "ubuntu" },
           { label: "Rocky Linux", icon: "rocky" },
+          { label: "Proxmox VE", icon: "proxmox" },
           { label: "Docker", icon: "docker" },
+          { label: "Podman", icon: "podman" },
+          { label: "Ansible", icon: "ansible" },
           { label: "nginx", icon: "nginx" },
           { label: "SSH", icon: "ssh" },
           { label: "Oracle Cloud", icon: "oracle" },
           { label: "AWS", icon: "aws" },
+          { label: "Cloudflare", icon: "cloudflare" },
           { label: "GitHub Actions", icon: "githubactions" },
         ],
       },
