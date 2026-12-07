@@ -34,3 +34,11 @@
 ```bash
 npx next typegen && npx tsc --noEmit && npx eslint . && npm run build
 ```
+
+## Imagem de compartilhamento
+
+`app/[lang]/og.png/route.tsx` gera `/{lang}/og.png` (1200×630) no build, com `ImageResponse` do `next/og`. É a imagem do `og:image` e do `twitter:image`.
+
+- É um route handler, e não `opengraph-image.tsx`, porque essa convenção exporta um arquivo **sem extensão**, que o nginx serviria como `application/octet-stream`.
+- O gerador não lê woff2, então as fontes TTF ficam em `assets/og/` (Newsreader e IBM Plex Mono, licença OFL). Elas só são usadas no build.
+- O texto vem de `hero.title`, `hero.sub`, `hero.tagline` e `homelab`. Ao mudar um deles, olhe `out/{pt,en,de}/og.png` depois do build. Títulos com mais de 55 caracteres usam fonte menor.
