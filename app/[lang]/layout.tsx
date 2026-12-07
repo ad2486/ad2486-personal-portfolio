@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { fontMono, fontSans } from "../fonts";
+import { fontMono, fontSans, fontSerif } from "../fonts";
 import { getLocale, getSite } from "@/content/i18n";
 import { htmlLang, locales, ogLocale, siteUrl } from "@/content/locales";
 import "../globals.css";
@@ -25,22 +25,24 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: site.name,
       description: site.meta.description,
-      images: [site.avatar],
       url: `/${locale}/`,
       locale: ogLocale[locale],
       type: "website",
+      images: [{ url: `/${locale}/og.png`, width: 1200, height: 630, alt: site.name }],
     },
+    // Rendered by ./og.png/route.tsx.
+    twitter: { card: "summary_large_image" },
   };
 }
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#f4f2ec" };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [site, locale] = await Promise.all([getSite(), getLocale()]);
   return (
     <html
       lang={htmlLang[locale]}
-      className={`${fontSans.variable} ${fontMono.variable} antialiased`}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} antialiased`}
     >
       <body className="min-h-[100dvh] font-sans">
         {/* Without JS, Reveal never runs: show its content instead of a blank page. */}

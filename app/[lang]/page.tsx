@@ -1,10 +1,10 @@
+import { DraftingCursor } from "@/components/DraftingCursor";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/sections/Hero";
 import { Sobre } from "@/components/sections/Sobre";
 import { Stack } from "@/components/sections/Stack";
 import { Projetos } from "@/components/sections/Projetos";
 import { Fluxo } from "@/components/sections/Fluxo";
-import { Conteudo } from "@/components/sections/Conteudo";
 import { Contato } from "@/components/sections/Contato";
 import { Footer } from "@/components/sections/Footer";
 import { getLocale, getSite } from "@/content/i18n";
@@ -20,10 +20,10 @@ export default async function Home() {
         <Stack />
         <Projetos />
         <Fluxo />
-        <Conteudo />
         <Contato />
       </main>
       <Footer />
+      <DraftingCursor />
     </>
   );
 }

@@ -58,9 +58,14 @@ export const site = {
     viewCode: "Ver código",
     viewCodeOf: "Ver código de {title} no GitHub",
     viewChannel: "Ver canal",
+    specSheet: "Ficha técnica",
     backToTop: "Voltar ao topo",
     notFoundTitle: "Página não encontrada.",
     notFoundCta: "Voltar ao início",
+    sheet: "Folha",
+    detailA: "Detalhe A · o autor",
+    lensHint: "Passe o mouse ou toque no desenho para ver a foto.",
+    lensLabel: "Escala 2:1",
   },
 
   meta: {
@@ -72,16 +77,55 @@ export const site = {
     { label: "Sobre", href: "#sobre" },
     { label: "Stack", href: "#stack" },
     { label: "Projetos", href: "#projetos" },
-    { label: "Conteúdo", href: "#conteudo" },
     { label: "Contato", href: "#contato" },
     { label: "Estante", href: "https://estante.arthur-duarte-portfolio.com.br/" },
   ],
 
   hero: {
     headline: "Backend e arquitetura de sistemas",
-    sub: "Projeto sistemas e participo da implementação. Entusiasta de Linux e infraestrutura.",
+    sub: "Backend e infraestrutura, aprendidos construindo: um servidor HTTP em C, um homelab com Proxmox e o deploy deste site.",
     ctaPrimary: { label: "Ver projetos", href: "#projetos" },
     ctaSecondary: { label: "GitHub", href: "https://github.com/ad2486" },
+    title: "Projeto *sistemas* e participo da _implementação_.",
+    tagline: "Do desenho ao deploy",
+  },
+
+  homelab: {
+    figure: "Fig. 1 · Homelab",
+    view: "Vista lógica · sem escala",
+    hint: "Passe o mouse ou toque num bloco para ver a ficha.",
+    note: "Rocky 9 e não 10: o Rocky 10 exige AVX2, e o i5-3450 não tem.",
+    stamp: "Homelab · rev. 1",
+    nodes: {
+      host: { title: "Proxmox VE", sub: "i5-3450 · 16 GB", spec: "PC de mesa antigo com SSD de 240 GB, rodando Proxmox VE.", cmd: "qm list" },
+      template: { title: "Template 9000", sub: "Rocky 9 · cloud-init", spec: "Imagem cloud do Rocky Linux 9. Os nós são linked clones dele, então ele nunca é apagado.", cmd: "qm clone 9000 101 --name no1" },
+      no1: { title: "no1", sub: "VM 101", spec: "2 vCPU e 4 GB de RAM. É o nó que roda os containers.", cmd: "ssh no1" },
+      no2: { title: "no2", sub: "VM 102", spec: "2 vCPU e 4 GB de RAM, configurado pelos mesmos playbooks.", cmd: "ssh no2" },
+      no3: { title: "no3", sub: "VM 103", spec: "2 vCPU e 4 GB de RAM, configurado pelos mesmos playbooks.", cmd: "ssh no3" },
+      containers: { title: "Postgres 19 + Portainer", sub: "Podman rootless", spec: "Containers sem root no no1, gerenciados pelo systemd via Quadlet.", cmd: "podman ps" },
+    },
+  },
+
+  sims: {
+    label: "Simulação",
+    note: "Roda no navegador; não chama a API de verdade.",
+    tickets: {
+      title: "10 compras simultâneas, 5 ingressos",
+      run: "Disparar 10 compras",
+      lock: "Lock no evento (SELECT ... FOR UPDATE)",
+      sold: "Vendidos",
+      locked: "Com o lock, as compras fazem fila: 5 vendem e as outras recebem 409.",
+      unlocked: "Sem o lock, as 10 leram \"5 livres\" ao mesmo tempo e venderam além da capacidade. No projeto, o constraint sold_tickets <= capacity ainda barraria isso.",
+    },
+    queue: {
+      title: "8 workers, fila de 128 conexões",
+      run: "Mandar 200 conexões",
+      workers: "Workers",
+      queue: "Fila",
+      served: "Atendidas",
+      refused: "503",
+      result: "{served} atendidas e {refused} recusadas com 503: a fila encheu antes dos workers darem conta.",
+    },
   },
 
   about: {

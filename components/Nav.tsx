@@ -66,17 +66,19 @@ export function Nav({ name, nav, ui, locale }: Props) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur">
-        <nav aria-label={ui.navLabel} className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 md:px-8">
-          <a href="#top" onClick={close} translate="no" className="-my-2 py-2 font-mono text-sm text-text">
+      <header className="fixed inset-x-0 top-0 z-50 border-b-[1.5px] border-ink bg-bg/90 backdrop-blur">
+        <div aria-hidden className="ruler h-2.5 border-b border-line opacity-60" />
+        <nav aria-label={ui.navLabel} className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:px-8">
+          <a href="#top" onClick={close} translate="no" className="-my-2 py-2 font-serif text-xl italic text-text">
             {name}
+            <span className="text-stamp">.</span>
           </a>
           <ul className="ml-auto mr-6 hidden items-center gap-6 md:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="link-draw text-sm text-muted transition-colors duration-300 ease-fluid hover:text-text"
+                  className="link-draw font-mono text-[13px] text-muted transition-colors duration-300 ease-fluid hover:text-ink"
                 >
                   {item.label}
                 </a>
@@ -91,7 +93,7 @@ export function Nav({ name, nav, ui, locale }: Props) {
             aria-label={open ? ui.closeMenu : ui.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-md transition-colors duration-300 ease-fluid hover:bg-surface md:hidden"
+            className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-md transition-colors duration-300 ease-fluid hover:bg-surface-2 md:hidden"
           >
             <span
               className={`absolute h-px w-4 bg-text transition-transform duration-500 ease-fluid ${open ? "rotate-45" : "-translate-y-[3px]"}`}
@@ -124,7 +126,7 @@ export function Nav({ name, nav, ui, locale }: Props) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.05 + i * 0.04, ease }}
                 >
-                  <a ref={i === 0 ? firstLinkRef : undefined} href={item.href} onClick={close} className="text-3xl font-medium tracking-tight text-text">
+                  <a ref={i === 0 ? firstLinkRef : undefined} href={item.href} onClick={close} className="font-serif text-4xl tracking-tight text-text">
                     {item.label}
                   </a>
                 </motion.li>
