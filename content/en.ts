@@ -215,14 +215,6 @@ export const site: Site = {
         repo: "https://github.com/ad2486/youtube-discord-bot",
       },
       {
-        slug: "homelab",
-        title: "Homelab",
-        summary:
-          "Ubuntu Server machine built from an old computer, with a static IP via Netplan and key-based SSH access.",
-        details: ["Used as a lab for backend, databases and Docker."],
-        stack: ["Ubuntu Server", "Netplan", "SSH", "Docker"],
-      },
-      {
         slug: "ad2486-personal-portfolio",
         title: "Personal portfolio",
         summary: "This site: Next.js with static export in three languages, served by nginx on an Oracle Cloud VM.",
