@@ -22,11 +22,7 @@ Na raiz `/`, o nginx redireciona para o idioma do navegador (`deploy/nginx.conf`
 
 ## Assets
 
-```bash
-./scripts/fetch-assets.sh
-```
-
-Baixa o avatar do GitHub para `public/avatar.jpg`. Rode da raiz do repo.
+`public/avatar.jpg` é a foto do canal do YouTube, recortada no rosto (420×420). O retrato em hachura precisa do rosto grande no quadro: ver `docs/componentes/hatch-portrait.md`.
 
 ## Build
 

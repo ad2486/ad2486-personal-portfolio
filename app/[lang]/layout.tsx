@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { fontMono, fontSans } from "../fonts";
+import { fontMono, fontSans, fontSerif } from "../fonts";
 import { getLocale, getSite } from "@/content/i18n";
 import { htmlLang, locales, ogLocale, siteUrl } from "@/content/locales";
 import "../globals.css";
@@ -33,14 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#f4f2ec" };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [site, locale] = await Promise.all([getSite(), getLocale()]);
   return (
     <html
       lang={htmlLang[locale]}
-      className={`${fontSans.variable} ${fontMono.variable} antialiased`}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} antialiased`}
     >
       <body className="min-h-[100dvh] font-sans">
         {/* Without JS, Reveal never runs: show its content instead of a blank page. */}

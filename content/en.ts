@@ -20,9 +20,14 @@ export const site: Site = {
     viewCode: "View code",
     viewCodeOf: "View code of {title} on GitHub",
     viewChannel: "View channel",
+    specSheet: "Spec sheet",
     backToTop: "Back to top",
     notFoundTitle: "Page not found.",
     notFoundCta: "Back to home",
+    sheet: "Sheet",
+    detailA: "Detail A · the author",
+    lensHint: "Hover or tap the drawing to see the photo.",
+    lensLabel: "Scale 2:1",
   },
 
   meta: {
@@ -34,7 +39,6 @@ export const site: Site = {
     { label: "About", href: "#sobre" },
     { label: "Stack", href: "#stack" },
     { label: "Projects", href: "#projetos" },
-    { label: "Content", href: "#conteudo" },
     { label: "Contact", href: "#contato" },
     { label: "Bookshelf", href: "https://estante.arthur-duarte-portfolio.com.br/" },
   ],
@@ -44,6 +48,46 @@ export const site: Site = {
     sub: "I design systems and take part in implementing them. Linux and infrastructure enthusiast.",
     ctaPrimary: { label: "View projects", href: "#projetos" },
     ctaSecondary: { label: "GitHub", href: "https://github.com/ad2486" },
+    title: "I design *systems* and take part in _building_ them.",
+    tagline: "From drawing to deploy",
+  },
+
+  homelab: {
+    figure: "Fig. 1 · Homelab",
+    view: "Logical view · not to scale",
+    hint: "Hover or tap a block to see its sheet.",
+    note: "Rocky 9, not 10: Rocky 10 requires AVX2, and the i5-3450 doesn't have it.",
+    stamp: "Homelab · rev. 1",
+    nodes: {
+      host: { title: "Proxmox VE", sub: "i5-3450 · 16 GB", spec: "An old desktop PC with a 240 GB SSD, running Proxmox VE.", cmd: "qm list" },
+      template: { title: "Template 9000", sub: "Rocky 9 · cloud-init", spec: "Rocky Linux 9 cloud image. The nodes are linked clones of it, so it is never deleted.", cmd: "qm clone 9000 101 --name no1" },
+      no1: { title: "no1", sub: "VM 101", spec: "2 vCPUs and 4 GB of RAM. This is the node that runs the containers.", cmd: "ssh no1" },
+      no2: { title: "no2", sub: "VM 102", spec: "2 vCPUs and 4 GB of RAM, set up by the same playbooks.", cmd: "ssh no2" },
+      no3: { title: "no3", sub: "VM 103", spec: "2 vCPUs and 4 GB of RAM, set up by the same playbooks.", cmd: "ssh no3" },
+      containers: { title: "Postgres 19 + Portainer", sub: "Rootless Podman", spec: "Rootless containers on no1, managed by systemd through Quadlet.", cmd: "podman ps" },
+    },
+  },
+
+  sims: {
+    label: "Simulation",
+    note: "Runs in the browser; it does not call the real API.",
+    tickets: {
+      title: "10 simultaneous purchases, 5 tickets",
+      run: "Fire 10 purchases",
+      lock: "Lock on the event (SELECT ... FOR UPDATE)",
+      sold: "Sold",
+      locked: "With the lock, purchases queue up: 5 sell and the rest get 409.",
+      unlocked: "Without the lock, all 10 read \"5 left\" at the same time and sold past capacity. In the project, the sold_tickets <= capacity constraint would still stop it.",
+    },
+    queue: {
+      title: "8 workers, 128-connection queue",
+      run: "Send 200 connections",
+      workers: "Workers",
+      queue: "Queue",
+      served: "Served",
+      refused: "503",
+      result: "{served} served and {refused} refused with 503: the queue filled up before the workers could keep up.",
+    },
   },
 
   about: {
