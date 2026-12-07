@@ -45,7 +45,7 @@ export const site: Site = {
 
   hero: {
     headline: "Backend and systems architecture",
-    sub: "I design systems and take part in implementing them. Linux and infrastructure enthusiast.",
+    sub: "Backend and infrastructure, learned by building: an HTTP server in C, a Proxmox homelab and the deploy of this site.",
     ctaPrimary: { label: "View projects", href: "#projetos" },
     ctaSecondary: { label: "GitHub", href: "https://github.com/ad2486" },
     title: "I design *systems* and take part in _building_ them.",

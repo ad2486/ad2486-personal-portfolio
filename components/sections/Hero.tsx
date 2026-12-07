@@ -63,7 +63,7 @@ export async function Hero() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <p className="m-0 max-w-[48ch] text-[17px] leading-relaxed text-muted">{site.about.paragraphs.at(-1)}</p>
+            <p className="m-0 max-w-[48ch] text-[17px] leading-relaxed text-muted">{hero.sub}</p>
             <p className="m-0 mt-2 font-mono text-xs text-muted">{site.location}</p>
           </Reveal>
 
