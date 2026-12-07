@@ -25,6 +25,8 @@ export type Project = {
   stack: string[];
   status?: string;
   repo?: string;
+  /** Extra repos shown next to the main link (e.g. a separate frontend). Kept by the update bot. */
+  links?: { label: string; href: string }[];
   featured?: boolean;
 };
 
@@ -188,25 +190,14 @@ export const site = {
           "CORS liberado para a origem do frontend.",
           "Testes de integração com Vitest, inclusive de compra concorrente (10 compras simultâneas para 5 lugares).",
           "Limitações conhecidas: o access token (JWT) não é revogável e vale até expirar, no máximo 15 minutos após o logout; o refresh token é revogado na hora. O PATCH de evento ainda não bloqueia mudanças em eventos com ingressos vendidos.",
-          "Fora do escopo: pagamento (PIX), check-in e transferência de ingresso. A interface web está no repositório frontend-ticketeira.",
+          "Fora do escopo: pagamento (PIX), check-in e transferência de ingresso.",
+          "Frontend em Vite, React 19 e TypeScript, com React Router, TanStack Query, React Hook Form + Zod, Tailwind CSS v4 e shadcn/ui. O cliente HTTP (openapi-fetch) usa tipos gerados do OpenAPI do backend.",
+          "No frontend, o access token fica só em memória, nunca no localStorage. Num 401 o cliente renova o token uma vez (requisições simultâneas compartilham a renovação) e repete a original. Datas sempre no fuso de São Paulo e preço enviado em centavos.",
         ],
-        stack: ["TypeScript", "Fastify", "PostgreSQL", "Prisma", "Zod", "OpenAPI", "JWT", "Vitest", "Biome", "Docker Compose"],
+        stack: ["TypeScript", "Fastify", "PostgreSQL", "Prisma", "Zod", "OpenAPI", "JWT", "Vitest", "Biome", "Docker Compose", "React", "TanStack Query", "Tailwind CSS"],
         status: "Encerrado no MVP",
         repo: "https://github.com/ad2486/backend-ticketeira",
-        featured: true,
-      },
-      {
-        slug: "dev-tool-cli",
-        title: "dev-tool-cli",
-        summary: "CLI que configura ambientes de desenvolvimento com um comando, do mesmo jeito em qualquer máquina.",
-        details: [
-          "Instala as toolchains de Python (uv) e Rust (rustup), cria o projeto e registra as versões em dev.toml. O dev doctor confere o que falta na máquina e o dev config lê e grava as preferências.",
-          "Binário único para macOS e Linux, com instalador em shell que verifica o SHA-256 e não usa sudo. A opção --dry-run mostra os comandos que alterariam o sistema, sem executá-los.",
-          "Arquitetura modular (cli, config, core, errors, os, providers) baseada em trait Provider e Registry.",
-          "Testes usando fakes. Release automatizado via GitHub Actions.",
-        ],
-        stack: ["Rust", "Shell", "GitHub Actions"],
-        repo: "https://github.com/ad2486/dev-tool-cli",
+        links: [{ label: "Ver código do frontend", href: "https://github.com/ad2486/frontend-ticketeira" }],
         featured: true,
       },
       {
@@ -223,6 +214,36 @@ export const site = {
         ],
         stack: ["C", "POSIX sockets", "pthreads", "SQLite", "cJSON", "Make"],
         repo: "https://github.com/ad2486/raw-clang-crud",
+        featured: true,
+      },
+      {
+        slug: "ad-proxmox-homelab",
+        title: "Homelab",
+        summary:
+          "Laboratório de estudos de infraestrutura e sistemas distribuídos, rodando num PC de mesa antigo (i5-3450, 16GB de RAM, SSD de 240GB) com Proxmox VE.",
+        details: [
+          "Template de VM com Rocky Linux 9 (imagem cloud, cloud-init), clonado em três nós (no1, no2 e no3) com 2 vCPU e 4GB de RAM cada. Rocky 9 e não 10, porque o Rocky 10 exige CPU com AVX2 e o i5-3450 não tem.",
+          "No no1, Postgres 19 e Portainer rodam em Podman rootless, gerenciados por Quadlet.",
+          "Runbook passo a passo em docs/, com página de troubleshooting. Scripts de shell para criar o template e clonar os nós, e playbooks Ansible para a configuração base e os containers.",
+          "Os playbooks foram escritos a partir dos passos feitos à mão, mas ainda não foram executados contra os nós.",
+        ],
+        stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
+        repo: "https://github.com/ad2486/ad-proxmox-homelab",
+        featured: true,
+      },
+      {
+        slug: "dev-tool-cli",
+        title: "dev-tool-cli",
+        summary: "CLI que configura ambientes de desenvolvimento com um comando, do mesmo jeito em qualquer máquina.",
+        details: [
+          "Instala as toolchains de Python (uv) e Rust (rustup), cria o projeto e registra as versões em dev.toml. O dev doctor confere o que falta na máquina e o dev config lê e grava as preferências.",
+          "Binário único para macOS e Linux, com instalador em shell que verifica o SHA-256 e não usa sudo. A opção --dry-run mostra os comandos que alterariam o sistema, sem executá-los.",
+          "Arquitetura modular (cli, config, core, errors, os, providers) baseada em trait Provider e Registry.",
+          "Testes usando fakes. Release automatizado via GitHub Actions.",
+        ],
+        stack: ["Rust", "Shell", "GitHub Actions"],
+        repo: "https://github.com/ad2486/dev-tool-cli",
+        featured: true,
       },
       {
         slug: "multi-llm-cli",
@@ -264,20 +285,6 @@ export const site = {
         ],
         stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
         repo: "https://github.com/ad2486/ad2486-personal-portfolio",
-      },
-      {
-        slug: "ad-proxmox-homelab",
-        title: "Homelab",
-        summary:
-          "Laboratório de estudos de infraestrutura e sistemas distribuídos, rodando num PC de mesa antigo (i5-3450, 16GB de RAM, SSD de 240GB) com Proxmox VE.",
-        details: [
-          "Template de VM com Rocky Linux 9 (imagem cloud, cloud-init), clonado em três nós (no1, no2 e no3) com 2 vCPU e 4GB de RAM cada. Rocky 9 e não 10, porque o Rocky 10 exige CPU com AVX2 e o i5-3450 não tem.",
-          "No no1, Postgres 19 e Portainer rodam em Podman rootless, gerenciados por Quadlet.",
-          "Runbook passo a passo em docs/, com página de troubleshooting. Scripts de shell para criar o template e clonar os nós, e playbooks Ansible para a configuração base e os containers.",
-          "Os playbooks foram escritos a partir dos passos feitos à mão, mas ainda não foram executados contra os nós.",
-        ],
-        stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
-        repo: "https://github.com/ad2486/ad-proxmox-homelab",
       },
     ] satisfies Project[],
     others: {

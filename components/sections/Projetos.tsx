@@ -32,19 +32,30 @@ function Details({ p, className = "" }: { p: Project; className?: string }) {
   );
 }
 
+const linkClass =
+  "group -my-2 inline-flex w-fit items-center gap-1.5 py-2 text-sm font-medium text-text transition-colors duration-300 ease-fluid hover:text-accent";
+
 function RepoLink({ p, ui, className = "" }: { p: Project; ui: Site["ui"]; className?: string }) {
   if (!p.repo) return null;
   return (
-    <a
-      href={p.repo}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ui.viewCodeOf.replace("{title}", p.title)}
-      className={`group -my-2 inline-flex w-fit items-center gap-1.5 py-2 text-sm font-medium text-text transition-colors duration-300 ease-fluid hover:text-accent ${className}`}
-    >
-      <span className="link-draw">{ui.viewCode}</span>
-      <ArrowUpRight size={14} aria-hidden />
-    </a>
+    <div className={`flex flex-wrap gap-x-6 ${className}`}>
+      <a
+        href={p.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={ui.viewCodeOf.replace("{title}", p.title)}
+        className={linkClass}
+      >
+        <span className="link-draw">{ui.viewCode}</span>
+        <ArrowUpRight size={14} aria-hidden />
+      </a>
+      {p.links?.map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <span className="link-draw">{l.label}</span>
+          <ArrowUpRight size={14} aria-hidden />
+        </a>
+      ))}
+    </div>
   );
 }
 

@@ -66,7 +66,11 @@ jobs:
                  use o nome do repo como slug e repo: "https://github.com/ad2486/NOME";
                - atualize summary, details, stack e status de itens cujo repo mudou;
                - remova itens cujo repo perdeu a topic correspondente;
-               - nunca altere nem remova itens sem campo repo/href (ex.: Homelab): são manuais;
+               - nunca altere nem remova itens sem campo repo/href: são manuais;
+               - nunca altere nem remova os campos links e featured, nem a ordem dos itens;
+               - os repos citados em links (ex.: frontend-ticketeira no card backend-ticketeira)
+                 fazem parte do card: leia-os também e use o conteúdo deles nos details e na stack
+                 desse card; não crie item separado para eles;
                - mantenha a ordem existente; itens novos vão no fim.
             4. Valide rodando npx next typegen e depois npx tsc --noEmit. Corrija qualquer erro.
 
