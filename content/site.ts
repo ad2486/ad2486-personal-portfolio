@@ -192,6 +192,7 @@ export const site = {
           "Limitações conhecidas: o access token (JWT) não é revogável e vale até expirar, no máximo 15 minutos após o logout; o refresh token é revogado na hora. O PATCH de evento ainda não bloqueia mudanças em eventos com ingressos vendidos.",
           "Fora do escopo: pagamento (PIX), check-in e transferência de ingresso.",
           "Frontend em Vite, React 19 e TypeScript, com React Router, TanStack Query, React Hook Form + Zod, Tailwind CSS v4 e shadcn/ui. O cliente HTTP (openapi-fetch) usa tipos gerados do OpenAPI do backend.",
+          "Telas do frontend: vitrine em formato de cartaz, com filtro por cidade e estado na URL; detalhe do evento e compra; meus ingressos, com o código único de cada um; meus eventos, para publicar e cancelar; e criação de evento em rascunho. Sem sessão, as rotas protegidas redirecionam para o login e voltam depois. Visual de cartaz de show colado no muro, com uma cor só e só tema claro. Edição de evento, pagamento (PIX) e check-in ficaram de fora.",
           "No frontend, o access token fica só em memória, nunca no localStorage. Num 401 o cliente renova o token uma vez (requisições simultâneas compartilham a renovação) e repete a original. Datas sempre no fuso de São Paulo e preço enviado em centavos.",
         ],
         stack: ["TypeScript", "Fastify", "PostgreSQL", "Prisma", "Zod", "OpenAPI", "JWT", "Vitest", "Biome", "Docker Compose", "React", "TanStack Query", "Tailwind CSS"],
@@ -225,6 +226,7 @@ export const site = {
           "Template de VM com Rocky Linux 9 (imagem cloud, cloud-init), clonado em três nós (no1, no2 e no3) com 2 vCPU e 4GB de RAM cada. Rocky 9 e não 10, porque o Rocky 10 exige CPU com AVX2 e o i5-3450 não tem.",
           "No no1, Postgres 19 e Portainer rodam em Podman rootless, gerenciados por Quadlet.",
           "Runbook passo a passo em docs/, com página de troubleshooting. Scripts de shell para criar o template e clonar os nós, e playbooks Ansible para a configuração base e os containers.",
+          "O base.yml atualiza pacotes, instala ferramentas de rede, preenche /etc/hosts e liga o guest agent e o firewalld. O containers.yml habilita linger e o socket do Podman e instala os Quadlets do Postgres e do Portainer, que voltam sozinhos após um reboot. Os nós são linked clones do template, que não pode ser apagado. A senha do Postgres não fica no repositório.",
           "Os playbooks foram escritos a partir dos passos feitos à mão, mas ainda não foram executados contra os nós.",
         ],
         stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
@@ -246,36 +248,6 @@ export const site = {
         featured: true,
       },
       {
-        slug: "multi-llm-cli",
-        title: "multi-llm-cli",
-        summary: "CLI de terminal para conversar com vários LLMs, feita para facilitar o acesso a modelos gratuitos de diferentes provedores.",
-        details: [
-          "Suporta OpenRouter, Groq e Google. Histórico multi-turno, markdown no terminal, troca de modelo e provedor durante a conversa e importação de arquivos para o contexto.",
-          "Tool calling opcional (bash, read_file, write_file) no OpenRouter e no Groq. Cada execução pede confirmação, com padrão em não.",
-        ],
-        stack: ["Python", "uv"],
-        repo: "https://github.com/ad2486/multi-llm-cli",
-      },
-      {
-        slug: "welcoming-discord-bot",
-        title: "Bot de boas-vindas para Discord",
-        summary:
-          "Dá boas-vindas automáticas a novos membros e atribui cargo automaticamente. Deploy conteinerizado em VM na Oracle Cloud.",
-        stack: ["JavaScript", "discord.js", "Docker", "Oracle Cloud"],
-        repo: "https://github.com/ad2486/welcoming-discord-bot",
-      },
-      {
-        slug: "youtube-discord-bot",
-        title: "Bot de notificação do YouTube para Discord",
-        summary: "Avisa no servidor quando sai vídeo novo no canal do YouTube ou quando uma live começa. Usa o feed RSS, sem API key do Google.",
-        details: [
-          "O feed RSS só mostra a transmissão depois que ela termina. Por isso o bot também consulta a página /live do canal a cada ciclo.",
-          "Guarda os IDs já avisados em data/state.json para não repetir aviso após reiniciar.",
-        ],
-        stack: ["JavaScript", "discord.js", "Docker"],
-        repo: "https://github.com/ad2486/youtube-discord-bot",
-      },
-      {
         slug: "ad2486-personal-portfolio",
         title: "Portfólio pessoal",
         summary: "Este site: Next.js com export estático em três idiomas, servido por nginx numa VM da Oracle Cloud.",
@@ -285,6 +257,22 @@ export const site = {
         ],
         stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
         repo: "https://github.com/ad2486/ad2486-personal-portfolio",
+      },
+      {
+        slug: "java-webserver",
+        title: "Servidor HTTP em Java",
+        summary:
+          "Servidor HTTP/1.1 escrito do zero em Java, só com a biblioteca padrão, sem Spring nem framework. Nasceu para aprender Java construindo algo real, então o código prioriza clareza.",
+        details: [
+          "Parser de HTTP/1.1 feito à mão (linha de requisição, headers e corpo), trabalhando em bytes e decodificando os headers como ISO-8859-1.",
+          "Conexões keep-alive com timeout de 5 s de ociosidade e suporte a Connection: close. Uma virtual thread por conexão.",
+          "Rotas num Map<String, Handler>, com lambdas como handlers. Arquivos estáticos com Content-Type por extensão e proteção contra path traversal.",
+          "Respostas de erro 400, 404, 405 (com header Allow) e 500. Limites de 8 KB na linha de requisição e em cada header, 100 headers e 1 MB de corpo.",
+          "Testes com JUnit 6 para o parser, writeResponse, safeResolve e o comportamento de 400 e 405. O parseRequest recebe um InputStream, para testar com ByteArrayInputStream. Exige JDK 25 ou superior.",
+          "Limitações conhecidas: sem HEAD, corpo chunked e TLS; URLs não passam por percent-decoding; links simbólicos em public/ podem apontar para fora dela.",
+        ],
+        stack: ["Java", "JUnit"],
+        repo: "https://github.com/ad2486/java-webserver",
       },
     ] satisfies Project[],
     others: {
@@ -304,6 +292,26 @@ export const site = {
           title: "simple-ecommerce-store",
           summary: "API de e-commerce com Flask, SQLAlchemy e SQLite.",
           href: "https://github.com/ad2486/simple-ecommerce-store",
+        },
+        {
+          title: "final-project-cs50",
+          summary: "SpendWise: app web de finanças pessoais e orçamento (CS50x), com FastAPI, SQLite e React + TypeScript.",
+          href: "https://github.com/ad2486/final-project-cs50",
+        },
+        {
+          title: "multi-llm-cli",
+          summary: "CLI de terminal para conversar com vários LLMs, feita para facilitar o acesso a modelos gratuitos de diferentes provedores.",
+          href: "https://github.com/ad2486/multi-llm-cli",
+        },
+        {
+          title: "welcoming-discord-bot",
+          summary: "Bot de Discord que dá boas-vindas a novos membros e atribui cargo ao entrarem. discord.js, deploy na Oracle Cloud.",
+          href: "https://github.com/ad2486/welcoming-discord-bot",
+        },
+        {
+          title: "youtube-discord-bot",
+          summary: "Bot de Discord que avisa quando sai vídeo novo no canal do YouTube. discord.js.",
+          href: "https://github.com/ad2486/youtube-discord-bot",
         },
       ],
     },
