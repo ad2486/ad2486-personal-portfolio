@@ -403,7 +403,7 @@ export const site = {
     livesLabel: "Lives em série",
     livesSummary: "Um projeto por série, do zero ao fim, ao vivo. O link abre a primeira live.",
     lives: [
-      { id: "VTJoVP1rMSM", title: "Backend em TypeScript", count: "5 lives" },
+      { id: "VTJoVP1rMSM", title: "Backend em TypeScript", count: "6 lives" },
       { id: "2Ov4lm2NNsI", title: "Ferramenta em Rust", count: "4 lives" },
       { id: "-q33W91j3ck", title: "CRUD em C", count: "5 lives" },
       { id: "jBJ-zuitWWA", title: "Servidor web em Java", count: "em andamento" },

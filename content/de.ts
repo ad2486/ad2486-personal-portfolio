@@ -363,7 +363,7 @@ export const site: Site = {
     livesLabel: "Live-Serien",
     livesSummary: "Ein Projekt pro Serie, von Anfang bis Ende, live. Der Link öffnet den ersten Stream.",
     lives: [
-      { id: "VTJoVP1rMSM", title: "Backend in TypeScript", count: "5 Streams" },
+      { id: "VTJoVP1rMSM", title: "Backend in TypeScript", count: "6 Streams" },
       { id: "2Ov4lm2NNsI", title: "Tool in Rust", count: "4 Streams" },
       { id: "-q33W91j3ck", title: "CRUD in C", count: "5 Streams" },
       { id: "jBJ-zuitWWA", title: "Webserver in Java", count: "läuft noch" },
