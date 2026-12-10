@@ -33,7 +33,7 @@ export async function Fluxo() {
     <section id="deploy" className="py-16 md:py-24">
       <style>{keyframes}</style>
       <div className="mx-auto max-w-6xl px-4 md:px-10">
-        <SheetHeading n={4} total={5} label={site.ui.sheet} title={title} />
+        <SheetHeading n={4} total={6} label={site.ui.sheet} title={title} />
         <p className="mt-6 max-w-[65ch] text-[15px] leading-relaxed text-muted md:text-base">{summary}</p>
 
         <div className="sheet relative mt-10 p-6 md:p-8" data-cota>

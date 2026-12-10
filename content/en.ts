@@ -39,6 +39,7 @@ export const site: Site = {
     { label: "About", href: "#sobre" },
     { label: "Stack", href: "#stack" },
     { label: "Projects", href: "#projetos" },
+    { label: "Channel", href: "#canal" },
     { label: "Contact", href: "#contato" },
     { label: "Bookshelf", href: "https://estante.arthur-duarte-portfolio.com.br/" },
   ],
@@ -339,12 +340,36 @@ export const site: Site = {
   },
 
   content: {
-    title: "Technical YouTube channel",
-    summary: "Explanations of data structures and LeetCode problems.",
+    title: "YouTube channel",
+    summary: "Videos on how to actually study programming, and live series building projects from scratch.",
+    note: "Videos in Portuguese.",
     stats: [
       { value: "1,000+", label: "subscribers" },
-      { value: "40K+", label: "views on one video" },
+      { value: "2", label: "videos with 45K+ views" },
+      { value: "20+", label: "live coding streams" },
     ],
+    viewsUnit: "views",
+    featuredLabel: "Most watched",
+    featured: [
+      { id: "4ljgdjj2izQ", title: "Como eu estudo programação usando IA (e o que eu nunca peço pra ela fazer)", views: "45K+" },
+      { id: "n0eVcnOYktA", title: "Um CRUD em C me ensinou mais do que meses de framework", views: "45K+" },
+    ],
+    popularLabel: "Also widely watched",
+    popular: [
+      { id: "rlCf1DDnt-Y", title: "Li 8 livros de programação em 4 meses: o que valeu e o que não", views: "25K+" },
+      { id: "xZQqLlfV38U", title: "Como eu fiz pra organizar meus estudos de programação?", views: "15K+" },
+      { id: "J8XRKiYoNEQ", title: "O projeto que vai te destacar: portfólio com infra de verdade", views: "10K+" },
+    ],
+    livesLabel: "Live series",
+    livesSummary: "One project per series, start to finish, live. The link opens the first stream.",
+    lives: [
+      { id: "VTJoVP1rMSM", title: "Backend in TypeScript", count: "6 streams" },
+      { id: "2Ov4lm2NNsI", title: "Tool in Rust", count: "4 streams" },
+      { id: "-q33W91j3ck", title: "CRUD in C", count: "5 streams" },
+      { id: "jBJ-zuitWWA", title: "Web server in Java", count: "ongoing" },
+    ],
+    allLives: { label: "All streams", href: "https://youtube.com/@ad.2486/streams" },
+    extra: { label: "Data structures series with LeetCode", href: "https://www.youtube.com/watch?v=3aVOs_XKitg" },
     channel: { label: "@ad.2486", href: "https://youtube.com/@ad.2486" },
   },
 

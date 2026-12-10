@@ -9,7 +9,7 @@ export async function Sobre() {
   return (
     <section id="sobre" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-10">
-        <SheetHeading n={1} total={5} label={ui.sheet} title={title} />
+        <SheetHeading n={1} total={6} label={ui.sheet} title={title} />
         <div className="mt-10 grid items-start gap-12 md:grid-cols-12">
           <figure className="sheet m-0 flex flex-col gap-3 p-3 md:col-span-5" data-cota>
             <HatchPortrait src={site.avatar} alt={ui.avatarAlt} lensLabel={`A · ${ui.lensLabel}`} />
