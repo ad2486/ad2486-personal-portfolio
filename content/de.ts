@@ -39,6 +39,7 @@ export const site: Site = {
     { label: "Über mich", href: "#sobre" },
     { label: "Stack", href: "#stack" },
     { label: "Projekte", href: "#projetos" },
+    { label: "Kanal", href: "#canal" },
     { label: "Kontakt", href: "#contato" },
     { label: "Bücherregal", href: "https://estante.arthur-duarte-portfolio.com.br/" },
   ],
@@ -339,12 +340,36 @@ export const site: Site = {
   },
 
   content: {
-    title: "Technischer YouTube-Kanal",
-    summary: "Erklärungen zu Datenstrukturen und LeetCode-Aufgaben.",
+    title: "YouTube-Kanal",
+    summary: "Videos darüber, wie man Programmieren wirklich lernt, und Live-Serien, in denen Projekte von Grund auf entstehen.",
+    note: "Videos auf Portugiesisch.",
     stats: [
       { value: "1.000+", label: "Abonnenten" },
-      { value: "40.000+", label: "Aufrufe bei einem Video" },
+      { value: "2", label: "Videos mit 45.000+ Aufrufen" },
+      { value: "20+", label: "Live-Coding-Streams" },
     ],
+    viewsUnit: "Aufrufe",
+    featuredLabel: "Meistgesehen",
+    featured: [
+      { id: "4ljgdjj2izQ", title: "Como eu estudo programação usando IA (e o que eu nunca peço pra ela fazer)", views: "45.000+" },
+      { id: "n0eVcnOYktA", title: "Um CRUD em C me ensinou mais do que meses de framework", views: "45.000+" },
+    ],
+    popularLabel: "Ebenfalls viel gesehen",
+    popular: [
+      { id: "rlCf1DDnt-Y", title: "Li 8 livros de programação em 4 meses: o que valeu e o que não", views: "25.000+" },
+      { id: "xZQqLlfV38U", title: "Como eu fiz pra organizar meus estudos de programação?", views: "15.000+" },
+      { id: "J8XRKiYoNEQ", title: "O projeto que vai te destacar: portfólio com infra de verdade", views: "10.000+" },
+    ],
+    livesLabel: "Live-Serien",
+    livesSummary: "Ein Projekt pro Serie, von Anfang bis Ende, live. Der Link öffnet den ersten Stream.",
+    lives: [
+      { id: "VTJoVP1rMSM", title: "Backend in TypeScript", count: "5 Streams" },
+      { id: "2Ov4lm2NNsI", title: "Tool in Rust", count: "4 Streams" },
+      { id: "-q33W91j3ck", title: "CRUD in C", count: "5 Streams" },
+      { id: "jBJ-zuitWWA", title: "Webserver in Java", count: "läuft noch" },
+    ],
+    allLives: { label: "Alle Streams", href: "https://youtube.com/@ad.2486/streams" },
+    extra: { label: "Datenstruktur-Serie mit LeetCode", href: "https://www.youtube.com/watch?v=3aVOs_XKitg" },
     channel: { label: "@ad.2486", href: "https://youtube.com/@ad.2486" },
   },
 

@@ -77,6 +77,7 @@ export const site = {
     { label: "Sobre", href: "#sobre" },
     { label: "Stack", href: "#stack" },
     { label: "Projetos", href: "#projetos" },
+    { label: "Canal", href: "#canal" },
     { label: "Contato", href: "#contato" },
     { label: "Estante", href: "https://estante.arthur-duarte-portfolio.com.br/" },
   ],
@@ -376,13 +377,39 @@ export const site = {
     weekly: "Toda segunda, um workflow com o Claude lê meus repositórios com a topic portfolio e abre um PR atualizando os projetos nos três idiomas. Eu reviso e faço o merge; o deploy roda sozinho.",
   },
 
+  // Hand-kept: view counts are rounded down on purpose, no need to refresh them often.
   content: {
-    title: "Canal técnico no YouTube",
-    summary: "Explicações de estruturas de dados e problemas do LeetCode.",
+    title: "Canal no YouTube",
+    summary: "Vídeos sobre como estudar programação de verdade, e lives construindo projetos do zero, em série.",
+    /** Shown when the site language differs from the videos' (pt). */
+    note: "",
     stats: [
       { value: "1.000+", label: "inscritos" },
-      { value: "40 mil+", label: "visualizações em um vídeo" },
+      { value: "2", label: "vídeos com 45 mil+ visualizações" },
+      { value: "20+", label: "lives programando" },
     ],
+    viewsUnit: "visualizações",
+    featuredLabel: "Mais assistidos",
+    featured: [
+      { id: "4ljgdjj2izQ", title: "Como eu estudo programação usando IA (e o que eu nunca peço pra ela fazer)", views: "45 mil+" },
+      { id: "n0eVcnOYktA", title: "Um CRUD em C me ensinou mais do que meses de framework", views: "45 mil+" },
+    ],
+    popularLabel: "Também muito vistos",
+    popular: [
+      { id: "rlCf1DDnt-Y", title: "Li 8 livros de programação em 4 meses: o que valeu e o que não", views: "25 mil+" },
+      { id: "xZQqLlfV38U", title: "Como eu fiz pra organizar meus estudos de programação?", views: "15 mil+" },
+      { id: "J8XRKiYoNEQ", title: "O projeto que vai te destacar: portfólio com infra de verdade", views: "10 mil+" },
+    ],
+    livesLabel: "Lives em série",
+    livesSummary: "Um projeto por série, do zero ao fim, ao vivo. O link abre a primeira live.",
+    lives: [
+      { id: "VTJoVP1rMSM", title: "Backend em TypeScript", count: "5 lives" },
+      { id: "2Ov4lm2NNsI", title: "Ferramenta em Rust", count: "4 lives" },
+      { id: "-q33W91j3ck", title: "CRUD em C", count: "5 lives" },
+      { id: "jBJ-zuitWWA", title: "Servidor web em Java", count: "em andamento" },
+    ],
+    allLives: { label: "Todas as lives", href: "https://youtube.com/@ad.2486/streams" },
+    extra: { label: "Série de estruturas de dados com LeetCode", href: "https://www.youtube.com/watch?v=3aVOs_XKitg" },
     channel: { label: "@ad.2486", href: "https://youtube.com/@ad.2486" },
   },
 

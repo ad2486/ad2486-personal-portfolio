@@ -79,7 +79,7 @@ export async function Projetos() {
   return (
     <section id="projetos" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-10">
-        <SheetHeading n={3} total={5} label={ui.sheet} title={title} />
+        <SheetHeading n={3} total={6} label={ui.sheet} title={title} />
 
         {featured.length > 0 && (
           <div className="mt-10 flex flex-col gap-10">

@@ -9,7 +9,7 @@ export async function Stack() {
   return (
     <section id="stack" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-10">
-        <SheetHeading n={2} total={5} label={site.ui.sheet} title={title} />
+        <SheetHeading n={2} total={6} label={site.ui.sheet} title={title} />
         <div className="sheet mt-10 divide-y divide-line" data-cota>
           {groups.map((g, gi) => {
             const studying = g.id === "studying";
