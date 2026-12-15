@@ -318,7 +318,7 @@ export const site: Site = {
         },
         {
           title: "youtube-discord-bot",
-          summary: "Discord-Bot, der meldet, wenn auf dem YouTube-Kanal ein neues Video erscheint. discord.js.",
+          summary: "Discord-Bot, der meldet, wenn auf dem YouTube-Kanal ein neues Video erscheint oder ein Livestream beginnt, ohne Google-API-Key. discord.js.",
           href: "https://github.com/ad2486/youtube-discord-bot",
         },
       ],

@@ -356,7 +356,7 @@ export const site = {
         },
         {
           title: "youtube-discord-bot",
-          summary: "Bot de Discord que avisa quando sai vídeo novo no canal do YouTube. discord.js.",
+          summary: "Bot de Discord que avisa quando sai vídeo novo ou quando uma live começa no canal do YouTube, sem precisar de API key do Google. discord.js.",
           href: "https://github.com/ad2486/youtube-discord-bot",
         },
       ],
