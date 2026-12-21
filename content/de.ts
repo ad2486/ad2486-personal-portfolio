@@ -234,7 +234,7 @@ export const site: Site = {
           "Eine VM-Vorlage mit Rocky Linux 9 (Cloud-Image, cloud-init), geklont in drei Nodes (no1, no2 und no3) mit je 2 vCPU und 4GB RAM. Rocky 9 statt 10, weil Rocky 10 eine CPU mit AVX2 verlangt und der i5-3450 sie nicht hat.",
           "Auf no1 laufen Postgres 19 und Portainer in rootless Podman, verwaltet über Quadlet.",
           "Schritt-für-Schritt-Runbook in docs/, mit einer Troubleshooting-Seite. Shell-Skripte zum Erstellen der Vorlage und zum Klonen der Nodes sowie Ansible-Playbooks für die Basiskonfiguration und die Container.",
-          "base.yml aktualisiert Pakete, installiert Netzwerkwerkzeuge, füllt /etc/hosts und aktiviert den Guest Agent und firewalld. containers.yml aktiviert Linger und den Podman-Socket und installiert die Quadlets für Postgres und Portainer, die nach einem Reboot von selbst wieder starten. Die Nodes sind Linked Clones der Vorlage, die nicht gelöscht werden darf. Das Postgres-Passwort liegt nicht im Repository.",
+          "base.yml aktualisiert Pakete, installiert Netzwerkwerkzeuge, füllt /etc/hosts und auch das Hosts-Template von cloud-init (/etc/cloud/templates/hosts.redhat.tmpl), weil cloud-init /etc/hosts bei jedem Boot neu erzeugt, und aktiviert den Guest Agent und firewalld. containers.yml aktiviert Linger und den Podman-Socket und installiert die Quadlets für Postgres und Portainer, die nach einem Reboot von selbst wieder starten. Die Nodes sind Linked Clones der Vorlage, die nicht gelöscht werden darf. Das Postgres-Passwort liegt nicht im Repository.",
           "Die Playbooks wurden aus den von Hand durchgeführten Schritten geschrieben, wurden aber noch nicht auf den Nodes ausgeführt. Empfohlen ist, zuerst mit --check zu laufen. Zweimal ausgeführt sollen sie nichts ändern (idempotent), und das Postgres-Passwort wird mit -e pg_password oder ansible-vault übergeben.",
         ],
         stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
@@ -318,7 +318,7 @@ export const site: Site = {
         },
         {
           title: "youtube-discord-bot",
-          summary: "Discord-Bot, der meldet, wenn auf dem YouTube-Kanal ein neues Video erscheint. discord.js.",
+          summary: "Discord-Bot, der meldet, wenn auf dem YouTube-Kanal ein neues Video erscheint oder ein Livestream beginnt, ohne Google-API-Key. discord.js.",
           href: "https://github.com/ad2486/youtube-discord-bot",
         },
       ],

@@ -272,7 +272,7 @@ export const site = {
           "Template de VM com Rocky Linux 9 (imagem cloud, cloud-init), clonado em três nós (no1, no2 e no3) com 2 vCPU e 4GB de RAM cada. Rocky 9 e não 10, porque o Rocky 10 exige CPU com AVX2 e o i5-3450 não tem.",
           "No no1, Postgres 19 e Portainer rodam em Podman rootless, gerenciados por Quadlet.",
           "Runbook passo a passo em docs/, com página de troubleshooting. Scripts de shell para criar o template e clonar os nós, e playbooks Ansible para a configuração base e os containers.",
-          "O base.yml atualiza pacotes, instala ferramentas de rede, preenche /etc/hosts e liga o guest agent e o firewalld. O containers.yml habilita linger e o socket do Podman e instala os Quadlets do Postgres e do Portainer, que voltam sozinhos após um reboot. Os nós são linked clones do template, que não pode ser apagado. A senha do Postgres não fica no repositório.",
+          "O base.yml atualiza pacotes, instala ferramentas de rede, preenche /etc/hosts e também o template de hosts do cloud-init (/etc/cloud/templates/hosts.redhat.tmpl), porque o cloud-init regenera o /etc/hosts a cada boot, e liga o guest agent e o firewalld. O containers.yml habilita linger e o socket do Podman e instala os Quadlets do Postgres e do Portainer, que voltam sozinhos após um reboot. Os nós são linked clones do template, que não pode ser apagado. A senha do Postgres não fica no repositório.",
           "Os playbooks foram escritos a partir dos passos feitos à mão, mas ainda não foram executados contra os nós. A recomendação é rodar primeiro com --check. Rodar duas vezes não deve alterar nada (idempotente), e a senha do Postgres vai por -e pg_password ou ansible-vault.",
         ],
         stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
@@ -356,7 +356,7 @@ export const site = {
         },
         {
           title: "youtube-discord-bot",
-          summary: "Bot de Discord que avisa quando sai vídeo novo no canal do YouTube. discord.js.",
+          summary: "Bot de Discord que avisa quando sai vídeo novo ou quando uma live começa no canal do YouTube, sem precisar de API key do Google. discord.js.",
           href: "https://github.com/ad2486/youtube-discord-bot",
         },
       ],
