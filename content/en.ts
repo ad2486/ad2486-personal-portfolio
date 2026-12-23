@@ -234,7 +234,7 @@ export const site: Site = {
           "A Rocky Linux 9 VM template (cloud image, cloud-init), cloned into three nodes (no1, no2 and no3) with 2 vCPU and 4GB of RAM each. Rocky 9 rather than 10, because Rocky 10 requires a CPU with AVX2 and the i5-3450 does not have it.",
           "On no1, Postgres 19 and Portainer run in rootless Podman, managed by Quadlet.",
           "Step-by-step runbook in docs/, with a troubleshooting page. Shell scripts to create the template and clone the nodes, and Ansible playbooks for the base configuration and the containers.",
-          "base.yml updates packages, installs network tools, fills in /etc/hosts and enables the guest agent and firewalld. containers.yml enables linger and the Podman socket and installs the Postgres and Portainer Quadlets, which come back on their own after a reboot. The nodes are linked clones of the template, which must not be deleted. The Postgres password is not kept in the repository.",
+          "base.yml updates packages, installs network tools, fills in /etc/hosts and also the cloud-init hosts template (/etc/cloud/templates/hosts.redhat.tmpl), because cloud-init regenerates /etc/hosts on every boot, and enables the guest agent and firewalld. containers.yml enables linger and the Podman socket and installs the Postgres and Portainer Quadlets, which come back on their own after a reboot. The nodes are linked clones of the template, which must not be deleted. The Postgres password is not kept in the repository.",
           "The playbooks were written from the steps done by hand, but have not been run against the nodes yet. Running with --check first is recommended. Running them twice should change nothing (idempotent), and the Postgres password is passed with -e pg_password or ansible-vault.",
         ],
         stack: ["Proxmox VE", "Rocky Linux", "Podman", "PostgreSQL", "Ansible", "cloud-init", "Shell"],
@@ -318,7 +318,7 @@ export const site: Site = {
         },
         {
           title: "youtube-discord-bot",
-          summary: "Discord bot that announces new videos on the YouTube channel. discord.js.",
+          summary: "Discord bot that announces new videos and the start of live streams on the YouTube channel, with no Google API key needed. discord.js.",
           href: "https://github.com/ad2486/youtube-discord-bot",
         },
       ],
