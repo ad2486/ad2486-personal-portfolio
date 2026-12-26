@@ -384,9 +384,9 @@ export const site = {
     /** Shown when the site language differs from the videos' (pt). */
     note: "",
     stats: [
-      { value: "1.000+", label: "inscritos" },
+      { value: "2.500+", label: "inscritos" },
       { value: "2", label: "vídeos com 45 mil+ visualizações" },
-      { value: "20+", label: "lives programando" },
+      { value: "25+", label: "lives programando" },
     ],
     viewsUnit: "visualizações",
     featuredLabel: "Mais assistidos",
@@ -406,11 +406,12 @@ export const site = {
       { id: "VTJoVP1rMSM", title: "Backend em TypeScript", count: "6 lives" },
       { id: "2Ov4lm2NNsI", title: "Ferramenta em Rust", count: "4 lives" },
       { id: "-q33W91j3ck", title: "CRUD em C", count: "5 lives" },
-      { id: "jBJ-zuitWWA", title: "Servidor web em Java", count: "em andamento" },
+      { id: "jBJ-zuitWWA", title: "Servidor web em Java", count: "3 lives" },
+      { id: "oj-6ZbjZmkk", title: "Mini shell em C", count: "em andamento" },
     ],
-    allLives: { label: "Todas as lives", href: "https://youtube.com/@ad.2486/streams" },
-    extra: { label: "Série de estruturas de dados com LeetCode", href: "https://www.youtube.com/watch?v=3aVOs_XKitg" },
-    channel: { label: "@ad.2486", href: "https://youtube.com/@ad.2486" },
+    allLives: { label: "Todas as lives", href: "https://youtube.com/@arthurduartedev/streams" },
+    extra: { label: "Série de estruturas de dados com LeetCode", href: "https://www.youtube.com/playlist?list=PLWYgq1vfHQck" },
+    channel: { label: "@arthurduartedev", href: "https://youtube.com/@arthurduartedev" },
   },
 
   contact: {
@@ -419,7 +420,7 @@ export const site = {
       { label: "E-mail", email: { user: "arthur.duarte2486", domain: "gmail.com" }, icon: "email" },
       { label: "GitHub", href: "https://github.com/ad2486", icon: "github" },
       { label: "LinkedIn", href: "https://linkedin.com/in/arthur-duarte-ad2486", icon: "linkedin" },
-      { label: "YouTube", href: "https://youtube.com/@ad.2486", icon: "youtube" },
+      { label: "YouTube", href: "https://youtube.com/@arthurduartedev", icon: "youtube" },
       { label: "Estante: posts e livros", href: "https://estante.arthur-duarte-portfolio.com.br/", icon: "books" },
     ] satisfies Link[],
   },
