@@ -282,6 +282,22 @@ export const site: Site = {
         stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
         repo: "https://github.com/ad2486/ad2486-personal-portfolio",
       },
+      {
+        slug: "min-shell",
+        title: "Mini-Shell in C",
+        summary:
+          "Minimale Unix-Shell in C, gebaut, um zu verstehen, wie eine Shell unter der Haube funktioniert: Prozesse, File Descriptors, Pipes, Signale und Job Control.",
+        details: [
+          "Sucht Programme selbst im PATH, ohne execvp. Builtins: cd, pwd, exit, export, unset, jobs, fg, bg und kill.",
+          "Pipes mit bis zu 16 Befehlen, Umleitungen (>, >>, <, 2> und 2>&1), auch bei Builtins, und Befehlslisten mit ;, &&, || und &. Die ganze Zeile wird geprüft, bevor etwas läuft: Ein Syntaxfehler am Ende verhindert, dass der Anfang ausgeführt wird.",
+          "Einfache und doppelte Anführungszeichen, Escapes, Expansion von $NAME, ${NAME}, $?, $$ und $!, Globbing und Variablenzuweisung, auch NAME=value nur für einen Befehl.",
+          "Job Control: Jede Pipeline bekommt eine eigene Prozessgruppe, und die Shell übergibt das Terminal an die Gruppe im Vordergrund. Ctrl+C und Ctrl+\\ beenden den Befehl, nicht die Shell. Ctrl+Z hält den Job an, fg oder bg setzen ihn fort. Außerhalb eines Terminals ist Job Control abgeschaltet.",
+          "Zeilenbearbeitung und History mit libedit, bis zu 1000 Zeilen werden in ~/.adsh_history gespeichert. Liest Befehle auch aus einer Datei, ohne Prompt. Der Build nutzt -Wall -Wextra -Werror, AddressSanitizer und UBSan.",
+          "Bekannte Einschränkungen: keine Konfigurationsdatei, kein if, for, while und keine Funktionen; keine Subshells, Befehlssubstitution oder Heredocs; von den Deskriptor-Duplizierungen nur 2>&1; jede gesetzte Variable landet in der Umgebung der Kindprozesse; ein Wort, das Wildcards mit und ohne Anführungszeichen mischt, wird als Ganzes expandiert; NAME=value vor einem Builtin führt das Builtin in einem Kindprozess aus. Feste Grenzen: 64 Tokens pro Teil der Befehlsliste, 16 Befehle pro Pipeline, 32 Jobs und 8192 Bytes expandierter Wörter pro Teil.",
+        ],
+        stack: ["C", "POSIX", "libedit", "Make"],
+        repo: "https://github.com/ad2486/min-shell",
+      },
     ],
     others: {
       title: "Weiteres auf GitHub",
