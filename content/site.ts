@@ -264,6 +264,23 @@ export const site = {
         featured: true,
       },
       {
+        slug: "min-shell",
+        title: "Mini shell em C",
+        summary:
+          "Shell Unix mínimo escrito em C, feito para entender como um shell funciona por baixo: processos, file descriptors, pipes, sinais e job control.",
+        details: [
+          "Busca os programas no PATH na mão, sem execvp. Builtins: cd, pwd, exit, export, unset, jobs, fg, bg e kill.",
+          "Pipes com até 16 comandos, redirecionamentos (>, >>, <, 2> e 2>&1), inclusive nos builtins, e listas com ;, &&, || e &. A linha inteira é validada antes de rodar: um erro de sintaxe no fim impede o começo de executar.",
+          "Aspas simples e duplas, escapes, expansão de $NOME, ${NOME}, $?, $$ e $!, globbing e atribuição de variáveis, inclusive NOME=valor só para um comando.",
+          "Job control: cada pipeline ganha o próprio grupo de processos, e o shell entrega o terminal ao grupo em foreground. Ctrl+C e Ctrl+\\ matam o comando, não o shell. Ctrl+Z para o job, que volta com fg ou bg. Fora de um terminal, o job control fica desligado.",
+          "Edição de linha e histórico com libedit, com até 1000 linhas salvas em ~/.adsh_history. Também lê comandos de um arquivo, sem prompt. O build usa -Wall -Wextra -Werror, AddressSanitizer e UBSan.",
+          "Limitações conhecidas: sem arquivo de configuração, if, for, while ou funções; sem subshells, substituição de comando nem heredoc; das duplicações de descritor, só 2>&1; toda variável definida vai para o ambiente dos filhos; uma palavra que mistura curingas com e sem aspas é expandida inteira; NOME=valor antes de um builtin roda o builtin num processo filho. Limites fixos: 64 tokens por parte da lista de comandos, 16 comandos por pipeline, 32 jobs e 8192 bytes de palavras expandidas por parte.",
+        ],
+        stack: ["C", "POSIX", "libedit", "Make"],
+        repo: "https://github.com/ad2486/min-shell",
+        featured: true,
+      },
+      {
         slug: "ad-proxmox-homelab",
         title: "Homelab",
         summary:
@@ -319,22 +336,6 @@ export const site = {
         ],
         stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
         repo: "https://github.com/ad2486/ad2486-personal-portfolio",
-      },
-      {
-        slug: "min-shell",
-        title: "Mini shell em C",
-        summary:
-          "Shell Unix mínimo escrito em C, feito para entender como um shell funciona por baixo: processos, file descriptors, pipes, sinais e job control.",
-        details: [
-          "Busca os programas no PATH na mão, sem execvp. Builtins: cd, pwd, exit, export, unset, jobs, fg, bg e kill.",
-          "Pipes com até 16 comandos, redirecionamentos (>, >>, <, 2> e 2>&1), inclusive nos builtins, e listas com ;, &&, || e &. A linha inteira é validada antes de rodar: um erro de sintaxe no fim impede o começo de executar.",
-          "Aspas simples e duplas, escapes, expansão de $NOME, ${NOME}, $?, $$ e $!, globbing e atribuição de variáveis, inclusive NOME=valor só para um comando.",
-          "Job control: cada pipeline ganha o próprio grupo de processos, e o shell entrega o terminal ao grupo em foreground. Ctrl+C e Ctrl+\\ matam o comando, não o shell. Ctrl+Z para o job, que volta com fg ou bg. Fora de um terminal, o job control fica desligado.",
-          "Edição de linha e histórico com libedit, com até 1000 linhas salvas em ~/.adsh_history. Também lê comandos de um arquivo, sem prompt. O build usa -Wall -Wextra -Werror, AddressSanitizer e UBSan.",
-          "Limitações conhecidas: sem arquivo de configuração, if, for, while ou funções; sem subshells, substituição de comando nem heredoc; das duplicações de descritor, só 2>&1; toda variável definida vai para o ambiente dos filhos; uma palavra que mistura curingas com e sem aspas é expandida inteira; NOME=valor antes de um builtin roda o builtin num processo filho. Limites fixos: 64 tokens por parte da lista de comandos, 16 comandos por pipeline, 32 jobs e 8192 bytes de palavras expandidas por parte.",
-        ],
-        stack: ["C", "POSIX", "libedit", "Make"],
-        repo: "https://github.com/ad2486/min-shell",
       },
     ] satisfies Project[],
     others: {

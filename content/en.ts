@@ -226,6 +226,23 @@ export const site: Site = {
         featured: true,
       },
       {
+        slug: "min-shell",
+        title: "Mini shell in C",
+        summary:
+          "Minimal Unix shell written in C, built to understand how a shell works under the hood: processes, file descriptors, pipes, signals and job control.",
+        details: [
+          "Searches PATH for programs by hand, without execvp. Builtins: cd, pwd, exit, export, unset, jobs, fg, bg and kill.",
+          "Pipes with up to 16 commands, redirections (>, >>, <, 2> and 2>&1), builtins included, and lists with ;, &&, || and &. The whole line is checked before anything runs: a syntax error at the end keeps the beginning from executing.",
+          "Single and double quotes, escapes, expansion of $NAME, ${NAME}, $?, $$ and $!, globbing and variable assignment, including NAME=value for a single command.",
+          "Job control: each pipeline gets its own process group, and the shell hands the terminal to the foreground group. Ctrl+C and Ctrl+\\ kill the command, not the shell. Ctrl+Z stops the job, which resumes with fg or bg. Outside a terminal, job control is off.",
+          "Line editing and history with libedit, with up to 1000 lines saved in ~/.adsh_history. It also reads commands from a file, without a prompt. The build uses -Wall -Wextra -Werror, AddressSanitizer and UBSan.",
+          "Known limitations: no config file, if, for, while or functions; no subshells, command substitution or heredocs; 2>&1 is the only fd duplication; every variable you set goes into the children's environment; a word that mixes quoted and unquoted glob characters is globbed as a whole; NAME=value before a builtin runs the builtin in a child process. Fixed limits: 64 tokens per command list part, 16 commands per pipeline, 32 jobs and 8192 bytes of expanded words per part.",
+        ],
+        stack: ["C", "POSIX", "libedit", "Make"],
+        repo: "https://github.com/ad2486/min-shell",
+        featured: true,
+      },
+      {
         slug: "ad-proxmox-homelab",
         title: "Homelab",
         summary:
@@ -281,22 +298,6 @@ export const site: Site = {
         ],
         stack: ["TypeScript", "Next.js", "nginx", "Oracle Cloud", "Cloudflare", "GitHub Actions"],
         repo: "https://github.com/ad2486/ad2486-personal-portfolio",
-      },
-      {
-        slug: "min-shell",
-        title: "Mini shell in C",
-        summary:
-          "Minimal Unix shell written in C, built to understand how a shell works under the hood: processes, file descriptors, pipes, signals and job control.",
-        details: [
-          "Searches PATH for programs by hand, without execvp. Builtins: cd, pwd, exit, export, unset, jobs, fg, bg and kill.",
-          "Pipes with up to 16 commands, redirections (>, >>, <, 2> and 2>&1), builtins included, and lists with ;, &&, || and &. The whole line is checked before anything runs: a syntax error at the end keeps the beginning from executing.",
-          "Single and double quotes, escapes, expansion of $NAME, ${NAME}, $?, $$ and $!, globbing and variable assignment, including NAME=value for a single command.",
-          "Job control: each pipeline gets its own process group, and the shell hands the terminal to the foreground group. Ctrl+C and Ctrl+\\ kill the command, not the shell. Ctrl+Z stops the job, which resumes with fg or bg. Outside a terminal, job control is off.",
-          "Line editing and history with libedit, with up to 1000 lines saved in ~/.adsh_history. It also reads commands from a file, without a prompt. The build uses -Wall -Wextra -Werror, AddressSanitizer and UBSan.",
-          "Known limitations: no config file, if, for, while or functions; no subshells, command substitution or heredocs; 2>&1 is the only fd duplication; every variable you set goes into the children's environment; a word that mixes quoted and unquoted glob characters is globbed as a whole; NAME=value before a builtin runs the builtin in a child process. Fixed limits: 64 tokens per command list part, 16 commands per pipeline, 32 jobs and 8192 bytes of expanded words per part.",
-        ],
-        stack: ["C", "POSIX", "libedit", "Make"],
-        repo: "https://github.com/ad2486/min-shell",
       },
     ],
     others: {
