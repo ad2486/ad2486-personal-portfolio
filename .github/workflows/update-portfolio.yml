@@ -39,6 +39,7 @@ jobs:
           fi
 
       - uses: anthropics/claude-code-action@v1
+        id: claude
         env:
           GH_TOKEN: ${{ github.token }}
         with:
@@ -82,6 +83,14 @@ jobs:
             - Português: tom direto e técnico, frases curtas. Traduza o mesmo conteúdo para en e de,
               no tom dos itens já existentes em cada arquivo.
             - Se nada mudou, não edite nenhum arquivo.
+
+      # A action esconde o motivo da falha; aqui sai só a mensagem final (token, limite de uso etc.)
+      - name: Mostrar erro do Claude
+        if: failure() && steps.claude.outputs.execution_file != ''
+        env:
+          ARQUIVO: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -c 'flatten[] | select(.type == "result") | {subtype, api_error_status, result}' "$ARQUIVO"
 
       - name: Checar tipos
         run: npx next typegen && npx tsc --noEmit
